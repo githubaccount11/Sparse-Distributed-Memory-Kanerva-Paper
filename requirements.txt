@@ -1,0 +1,5 @@
+# Sparse Distributed Memory (SDM) Requirements
+# Python 3.7+ required
+
+# Core dependency
+numpy>=1.19.0

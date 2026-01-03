@@ -1,0 +1,448 @@
+
+======================================================================
+   _____ _____  __  __
+  / ____|  __ \|  \/  |   Sparse Distributed Memory
+ | (___ | |  | | \  / |   Implementation & Demonstrations
+  \___ \| |  | | |\/| |
+  ____) | |__| | |  | |   Based on Pentti Kanerva's work (1988)
+ |_____/|_____/|_|  |_|
+======================================================================
+
+
+======================================================================
+     CIRCLE PROTOTYPE DEMONSTRATIONS
+======================================================================
+
+======================================================================
+SPARSE DISTRIBUTED MEMORY - Circle Prototype Construction
+Based on Kanerva's original work (1988)
+======================================================================
+
+Parameters:
+  Bitmap size: 16x16 = 256 bits
+  Number of noisy examples: 50
+  Noise probability: 15.0%
+
+1. IDEAL CIRCLE (our target prototype):
+                
+     ######     
+    ########    
+   ###    ###   
+  ##        ##  
+ ###        ### 
+ ##          ## 
+ ##          ## 
+ ##          ## 
+ ##          ## 
+ ###        ### 
+  ##        ##  
+   ###    ###   
+    ########    
+     ######     
+                
+
+2. SDM Configuration:
+  Address/Word length: 256 bits
+  Hard locations: 1000
+  Access radius: 120
+
+3. STORING 50 NOISY EXAMPLES...
+  Average activated locations per write: 158.0
+
+4. SAMPLE NOISY EXAMPLES (showing 3 of 50):
+
+    Example 1           Example 26          Example 50      
+------------------  ------------------  ------------------  
+ ##        # #       # #        #  #        #      #   #    
+    ### # #               ##  ##   #         ## ####        
+     ###  ###            ### ###             ##### ##       
+    ###  # # #          ###    ###          # #    # #      
+ # #   #     ###     # ##        ##        ### ##    ##     
+  ###        ###      ###        ###        #        ###    
+   #    ###   #       ##  #      ###      ##          #     
+  ##      #   ###     ### #    #  ##      #           ##    
+  #     # #   ##      ## #     #   #      ## #      # #     
+  ###         ##     ###   ## # # ##      ##          ##    
+  ###      #   #      ###   ##  ## #      ###    ##  ###    
+   ##        ## #    # ##        #  #      ## #      ##     
+    ##     ###         ####    ###        # ###    # #      
+ ##  #### ###  #      # ###### ## #           #######  #    
+      #### # #       #    # ####  #        #  ######  ##    
+   #       #   #      #                       #      #      
+
+  Average similarity of noisy examples to ideal: 84.8%
+
+5. READING BACK THE PROTOTYPE...
+  Activated locations for read: 158
+
+6. COMPARISON - Ideal vs Retrieved Prototype:
+
+   Ideal Circle     Retrieved Prototype  
+------------------  ------------------  
+                                        
+      ######              ######        
+     ########            ########       
+    ###    ###          ###    ###      
+   ##        ##        ##        ##     
+  ###        ###      ###        ###    
+  ##          ##      ##          ##    
+  ##          ##      ##          ##    
+  ##          ##      ##          ##    
+  ##          ##      ##          ##    
+  ###        ###      ###        ###    
+   ##        ##        ##        ##     
+    ###    ###          ###    ###      
+     ########            ########       
+      ######              ######        
+                                        
+
+7. RESULTS:
+  Similarity of retrieved prototype to ideal: 100.0%
+  Bits matching: 256/256
+
+  PERFECT MATCH! The prototype was recovered exactly.
+
+8. NOISE CLEANUP DEMONSTRATION:
+   Using iterative read to clean up a very noisy input...
+   Initial similarity to ideal: 69.1%
+   After 2 iterations: 100.0% similarity
+   Converged: True
+
+ Very Noisy Input     After Cleanup           Ideal         
+------------------  ------------------  ------------------  
+    #   #   ##                                              
+ ## # ### ##  # #         ######              ######        
+    # # ###              ########            ########       
+  # #### #  ## #        ###    ###          ###    ###      
+   ## # #  # ####      ##        ##        ##        ##     
+  ###     #  ###      ###        ###      ###        ###    
+  ## # # ##  # ##     ##          ##      ##          ##    
+  ####  ## ## ##      ##          ##      ##          ##    
+   #   #  #   ##      ##          ##      ##          ##    
+  #     #   #  #      ##          ##      ##          ##    
+ #   ##      #  #     ###        ###      ###        ###    
+   #  ## #    #        ##        ##        ##        ##     
+  #  ###   ###          ###    ###          ###    ###      
+ #   # #### # ###        ########            ########       
+   # #### #  #            ######              ######        
+   #       # # ##                                           
+
+9. MEMORY STATISTICS:
+  Total writes: 50
+  Total reads: 3
+  Counter utilization: 15.8%
+  Counter range: (np.int32(-48), np.int32(44))
+
+======================================================================
+CIRCLE PROTOTYPE DEMONSTRATION COMPLETE
+======================================================================
+
+KEY INSIGHTS:
+
+1. PROTOTYPE FORMATION: SDM naturally extracts the common pattern from
+   multiple noisy examples. Consistent bits accumulate while noise cancels.
+
+2. NOISE TOLERANCE: Even with significant noise in each example, the
+   underlying pattern is recovered because the shared structure dominates.
+
+3. CONTENT-ADDRESSABLE: We retrieve the prototype by querying with a
+   similar pattern - the memory is addressed by content, not location.
+
+4. CLEANUP: The iterative read process can clean up noisy inputs by
+   repeatedly matching and reconstructing, converging toward stored patterns.
+
+
+======================================================================
+BONUS: Multiple Prototype Discrimination
+======================================================================
+
+Ideal Prototypes:
+
+      Circle              Square        
+------------------  ------------------  
+                                        
+      ######                            
+     ########          ############     
+    ###    ###         #          #     
+   ##        ##        #          #     
+  ###        ###       #          #     
+  ##          ##       #          #     
+  ##          ##       #          #     
+  ##          ##       #          #     
+  ##          ##       #          #     
+  ###        ###       #          #     
+   ##        ##        #          #     
+    ###    ###         #          #     
+     ########          ############     
+      ######                            
+                                        
+
+Storing 30 noisy circles...
+Storing 30 noisy squares...
+
+Retrieved Prototypes:
+
+ Retrieved Circle    Retrieved Square   
+------------------  ------------------  
+                                        
+      ######                            
+     ########          ############     
+    ###    ###         #          #     
+   ##        ##        #          #     
+  ###        ###       #          #     
+  ##          ##       #          #     
+  ##          ##       #          #     
+  ##          ##       #          #     
+  ##          ##       #          #     
+  ###        ###       #          #     
+   ##        ##        #          #     
+    ###    ###         #          #     
+     ########          ############     
+      ######                            
+                                        
+
+Testing with a noisy circle (25% noise):
+
+Test Input
+==========
+     ##     ## #
+ ##  #  # #     
+  # ## #### #  #
+   ##     ###   
+   ##   #  #### 
+ ##  ##   # #   
+     #  # #  ## 
+  ## # ##   # ##
+#  # # #  ##### 
+  #          #  
+ ### #      #   
+ ###   ##    #  
+ # ### #   ## # 
+ # ####  #####  
+####### ###     
+#  #         # #
+
+Retrieval similarities:
+  To circle prototype: 83.6%
+  To square prototype: 94.5%
+  Classification: SQUARE
+
+======================================================================
+======================================================================
+
+
+======================================================================
+     ROMAN NUMERALS SEQUENCE DEMONSTRATIONS
+======================================================================
+
+======================================================================
+SPARSE DISTRIBUTED MEMORY - Roman Numerals Sequence Recall
+Based on Kanerva's original work (1988)
+======================================================================
+
+Sequence to store: I -> II -> III -> IV -> V -> VI -> VII -> VIII -> IX -> X
+Vector length: 256 bits
+
+1. ENCODING SYMBOLS:
+----------------------------------------
+      I -> [136 ones, 120 zeros]
+     II -> [124 ones, 132 zeros]
+    III -> [126 ones, 130 zeros]
+     IV -> [115 ones, 141 zeros]
+      V -> [131 ones, 125 zeros]
+     VI -> [122 ones, 134 zeros]
+    VII -> [130 ones, 126 zeros]
+   VIII -> [122 ones, 134 zeros]
+     IX -> [135 ones, 121 zeros]
+      X -> [137 ones, 119 zeros]
+
+2. STORING SEQUENCE LINKS:
+----------------------------------------
+      I -> II   (activated 170 locations)
+     II -> III  (activated 186 locations)
+    III -> IV   (activated 174 locations)
+     IV -> V    (activated 175 locations)
+      V -> VI   (activated 156 locations)
+     VI -> VII  (activated 168 locations)
+    VII -> VIII (activated 162 locations)
+   VIII -> IX   (activated 162 locations)
+     IX -> X    (activated 168 locations)
+      X -> END  (activated 160 locations)
+
+3. FORWARD SEQUENCE RECALL:
+----------------------------------------
+   Starting from 'I' and following the chain...
+
+   Step 0: I -> Step 1: II (98%) -> Step 2: III (99%) -> Step 3: IV (98%) -> Step 4: V (97%) -> Step 5: VI (98%) -> Step 6: VII (96%) -> Step 7: VIII (98%) -> Step 8: IX (96%) -> Step 9: X (99%) -> Step 10: END (95%) [END]
+
+   Recalled sequence: I -> II -> III -> IV -> V -> VI -> VII -> VIII -> IX -> X
+   Expected sequence: I -> II -> III -> IV -> V -> VI -> VII -> VIII -> IX -> X
+   Accuracy: 10/10 (100%)
+
+4. SEQUENCE CONTINUATION (Starting from middle):
+----------------------------------------
+
+   Starting from 'IV'...
+   Recalled: IV -> V -> VI -> VII -> VIII -> IX -> X
+
+   Starting from 'VII'...
+   Recalled: VII -> VIII -> IX -> X
+
+5. NOISY INPUT RECOVERY:
+----------------------------------------
+
+   Noisy 'V' (10% noise):
+     Retrieved -> VI (90% confidence)
+     Second best: III (60%)
+
+   Noisy 'V' (20% noise):
+     Retrieved -> VI (74% confidence)
+     Second best: X (66%)
+
+   Noisy 'V' (30% noise):
+     Retrieved -> IV (68% confidence)
+     Second best: VI (68%)
+
+6. MEMORY STATISTICS:
+----------------------------------------
+   Writes: 10
+   Reads: 24
+   Counter utilization: 67.8%
+======================================================================
+FORWARD SEQUENCE DEMO COMPLETE
+======================================================================
+
+
+======================================================================
+BIDIRECTIONAL SEQUENCE RECALL
+======================================================================
+
+1. STORING BIDIRECTIONAL LINKS:
+----------------------------------------
+   Forward links:
+     I -> II
+     II -> III
+     III -> IV
+     IV -> V
+     V -> VI
+     VI -> VII
+     VII -> VIII
+     VIII -> IX
+     IX -> X
+     X -> END
+
+   Backward links (using direction marker):
+     X <- IX
+     IX <- VIII
+     VIII <- VII
+     VII <- VI
+     VI <- V
+     V <- IV
+     IV <- III
+     III <- II
+     II <- I
+
+2. FORWARD RECALL (V -> X):
+----------------------------------------
+   V -> VI -> VII -> VIII -> IX -> X -> END
+
+3. BACKWARD RECALL (V -> I):
+----------------------------------------
+   V <- IV <- III <- II <- I <- START
+======================================================================
+BIDIRECTIONAL DEMO COMPLETE
+======================================================================
+
+
+======================================================================
+MULTIPLE SEQUENCES DEMO
+======================================================================
+
+1. STORING MULTIPLE SEQUENCES:
+----------------------------------------
+
+   Count: one -> two -> three -> four -> five
+
+   Week: Mon -> Tue -> Wed -> Thu -> Fri
+
+   Alphabet: A -> B -> C -> D -> E
+
+2. RECALLING SEQUENCES:
+----------------------------------------
+
+   Count:
+     Original: one -> two -> three -> four -> five
+     Recalled: one -> two -> three -> four -> five [OK]
+
+   Week:
+     Original: Mon -> Tue -> Wed -> Thu -> Fri
+     Recalled: Mon -> Tue -> Wed -> Thu -> Fri [OK]
+
+   Alphabet:
+     Original: A -> B -> C -> D -> E
+     Recalled: A -> B -> C -> D -> E [OK]
+
+
+======================================================================
+MULTIPLE SEQUENCES DEMO COMPLETE
+======================================================================
+
+
+======================================================================
+SEQUENCE COMPLETION DEMO
+======================================================================
+
+Stored sequence: I -> II -> III -> IV -> V -> VI -> VII -> VIII -> IX -> X
+
+SEQUENCE COMPLETION TESTS:
+----------------------------------------
+
+   Starting from 'III':
+   Completed: III -> IV -> V -> VI -> VII -> VIII -> IX -> X -> END
+   Expected:  III -> IV -> V -> VI -> VII -> VIII -> IX -> X -> END
+
+   Starting from 'VI':
+   Completed: VI -> VII -> VIII -> IX -> X -> END
+   Expected:  VI -> VII -> VIII -> IX -> X -> END
+
+   Starting from 'IX':
+   Completed: IX -> X -> END
+   Expected:  IX -> X -> END
+
+
+======================================================================
+SEQUENCE COMPLETION DEMO COMPLETE
+======================================================================
+
+KEY INSIGHTS FROM SEQUENCE DEMONSTRATIONS:
+
+1. TEMPORAL ASSOCIATION: SDM stores sequences by linking each item to its
+   successor. The address points to the current state, the data contains
+   the next state.
+
+2. SEQUENCE COMPLETION: Starting from any point, SDM can recall the rest
+   of the sequence by following the chain of associations.
+
+3. BIDIRECTIONAL STORAGE: By using separate "address spaces" (via XOR with
+   a direction vector), SDM can store and recall sequences in both directions.
+
+4. MULTIPLE SEQUENCES: SDM can store multiple sequences simultaneously,
+   keeping them separate as long as they don't share too many elements.
+
+5. NOISE TOLERANCE: Even with noisy input addresses, SDM often retrieves
+   the correct next item because nearby addresses share activated locations.
+
+
+======================================================================
+     DEMONSTRATION COMPLETE
+======================================================================
+
+Thank you for exploring Sparse Distributed Memory!
+
+Files:
+  - sdm_core.py      Core SDM implementation
+  - circle_example.py Circle prototype demo
+  - roman_example.py  Roman numerals sequence demo
+
+Reference: Kanerva, P. (1988). Sparse Distributed Memory. MIT Press.
+
